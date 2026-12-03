@@ -56,5 +56,6 @@ def evaluate_rank(
     cmc_mean = cmc_mat.mean(axis=0)
     out = {"mAP": float(np.mean(all_ap)) * 100.0, "cmc": (cmc_mean * 100.0).tolist()}
     for r in ranks:
-        out[f"Rank-{r}"] = float(cmc_mean[r - 1]) * 100.0
+        # A gallery with fewer than r images has already matched by its last position.
+        out[f"Rank-{r}"] = float(cmc_mean[min(r, max_len) - 1]) * 100.0
     return out
